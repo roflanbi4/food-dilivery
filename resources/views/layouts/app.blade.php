@@ -23,6 +23,15 @@
                 <img src="{{ asset('images/logo.svg') }}" alt="БыстроЕм" style="width: auto; height: 32px;" />
                 <span class="logo-accent fs-4 ms-2">БыстроЕм</span>
             </a>
+            <!-- Address block -->
+            <div class="d-flex flex-column me-3 mb-2 mb-lg-0">
+                <span class="small fw-semibold">г. Тюмень, ул. Ленина, 25</span>
+                <span class="text-secondary" style="font-size: 11px;">Доставим за 25 минут</span>
+            </div>
+            <!-- Search (center) -->
+            <form action="/" method="GET" class="d-none d-lg-flex mx-auto" style="max-width: 420px; width: 100%;">
+                <input type="text" name="search" class="form-control form-control-dark" placeholder="Найти любимое блюдо" value="{{ request('search') }}">
+            </form>
             <div class="collapse navbar-collapse">
                 @auth
                     <ul class="navbar-nav me-auto mb-2 mb-lg-0">

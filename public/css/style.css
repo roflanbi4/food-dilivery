@@ -63,13 +63,116 @@ body {
 }
 
 /* ---------- Жёсткий контраст внутри карточек ---------- */
+.card-custom,
+.card-custom span,
+.card-custom div,
+.card-custom strong,
+.card-custom b,
+.card-custom p,
 .card-custom h1,
 .card-custom h2,
 .card-custom h3,
 .card-custom h4,
+.card-custom h5,
+.card-custom h6,
+.card-custom .card-title,
+.card-custom .dish-price,
 .card-custom label,
 .card-custom .form-label {
     color: #FFFFFF !important;
+}
+.card-custom .text-secondary,
+.card-custom .text-muted {
+    color: #9CA3AF !important;
+}
+
+/* ---------- Баннер акций: явный градиент ---------- */
+.banner-promo {
+    background: linear-gradient(90deg, #FF3126 0%, #D9261C 100%) !important;
+    border-radius: 16px;
+    color: #FFFFFF !important;
+}
+
+/* ---------- Кнопка на баннере: белая ---------- */
+.banner-promo .btn {
+    background-color: #FFFFFF !important;
+    color: #121214 !important;
+    font-weight: 600 !important;
+    border-radius: 10px !important;
+    border: none !important;
+}
+
+/* ---------- Чипы категорий: тёмные пилюли ---------- */
+.category-chip {
+    background-color: #1C1C1F;
+    border: 1px solid #2C2C30;
+    border-radius: 12px;
+    color: #FFFFFF;
+    padding: 8px 16px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+.category-chip.active {
+    background-color: #FF3126 !important;
+    border-color: #FF3126 !important;
+    color: #FFFFFF !important;
+}
+
+/* ---------- Тёмный select ---------- */
+.form-select,
+.form-select-dark {
+    background-color: #121214 !important;
+    color: #FFFFFF !important;
+    border: 1px solid #2C2C30 !important;
+    border-radius: 10px !important;
+    padding: 8px 14px !important;
+}
+
+.form-select:focus,
+.form-select-dark:focus {
+    background-color: #121214 !important;
+    border-color: var(--accent) !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 0 0 3px rgba(255, 49, 38, 0.15) !important;
+}
+
+/* ---------- Рейтинг бейдж поверх фото ---------- */
+.rating-badge {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: #121214;
+    color: #FFFFFF;
+    padding: 4px 8px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    z-index: 2;
+}
+
+/* ---------- Стоп-лист оверлей ---------- */
+.dish-unavailable-overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(18, 18, 20, 0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 3;
+    white-space: nowrap;
+}
+
+.dish-unavailable-overlay .unavailable-text {
+    background: #FFFFFF;
+    color: #121214;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 14px;
+    text-transform: uppercase;
 }
 
 /* ---------- Акцентные кнопки ---------- */
@@ -188,6 +291,20 @@ body {
     text-transform: uppercase;
 }
 
+/* ---------- Плашка стоп-листа на карточке ---------- */
+.unavailable-badge {
+    background: rgba(18, 18, 20, 0.88) !important;
+    border: 1px solid #2C2C30 !important;
+    color: #FFFFFF !important;
+    border-radius: 8px !important;
+    padding: 6px 12px !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    z-index: 2;
+    line-height: 1.2;
+    display: inline-block;
+}
+
 /* ---------- Флеш-сообщения ---------- */
 .alert-flash {
     background-color: var(--bg-surface);
@@ -222,4 +339,106 @@ body {
 .text-accent {
     color: #FF3126 !important;
     text-decoration: none !important;
+}
+
+/* ---------- Компактный блок − 1 + в корзине ---------- */
+.cart-qty-box {
+    background: #121214;
+    border: 1px solid #2C2C30;
+    border-radius: 8px;
+    padding: 2px 4px;
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+}
+
+.btn-qty {
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    border: none;
+    border-radius: 6px;
+    background: #1C1C1F;
+    color: #FFFFFF;
+    font-weight: 700;
+    font-size: 14px;
+    line-height: 1;
+}
+
+.btn-qty:hover:not(:disabled) {
+    background: var(--accent);
+    color: #FFFFFF;
+}
+
+/* ---------- Кнопки-переключатели оплаты ---------- */
+.btn-pay {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 1px solid #2C2C30;
+    background: #121214;
+    color: #FFFFFF;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+
+.btn-pay:hover {
+    background: #1C1C1F;
+    border-color: #9CA3AF;
+}
+
+.btn-check:checked + .btn-pay,
+.btn-pay.active {
+    background: #FF3126 !important;
+    border-color: #FF3126 !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 0 0 3px rgba(255, 49, 38, 0.25);
+}
+
+.btn-check:focus-visible + .btn-pay {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* ---------- Двухстрочное обрезание названия ---------- */
+.text-truncate-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* ---------- Прогресс заказа ---------- */
+.order-progress {
+    width: 100%;
+}
+
+.order-progress .progress-step {
+    background: #1C1C1F !important;
+}
+
+.order-progress .progress-step.bg-success {
+    background: #22C55E !important;
+}
+
+/* ---------- Кнопка оформления: красная на всю ширину ---------- */
+.btn-order-accent {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: #FFFFFF;
+    font-weight: 700;
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+}
+
+.btn-order-accent:hover:not(:disabled) {
+    background-color: var(--accent-hover);
+    border-color: var(--accent-hover);
+    color: #FFFFFF;
 }

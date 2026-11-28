@@ -1,11 +1,17 @@
 ﻿<?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\CartController;
+use App\Http\Controllers\MenuController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('home');
-});
+
+Route::get('/', [MenuController::class, 'index'])->name('menu');
+
+Route::post('/cart/add/{dish}', [CartController::class, 'add'])->middleware(['auth', 'role:client'])->name('cart.add');
+Route::post('/cart/update/{item}', [CartController::class, 'update'])->middleware(['auth', 'role:client'])->name('cart.update');
+Route::post('/cart/remove/{item}', [CartController::class, 'remove'])->middleware(['auth', 'role:client'])->name('cart.remove');
+Route::post('/cart/checkout', [CartController::class, 'checkout'])->middleware(['auth', 'role:client'])->name('cart.checkout');
 
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
 Route::post('/login', [AuthController::class, 'login']);
