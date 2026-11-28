@@ -4,6 +4,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\MenuController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\ManagerController;
 use Illuminate\Support\Facades\Route;
 
 
@@ -28,9 +29,11 @@ Route::middleware(['auth', 'role:client'])->group(function () {
     Route::post('/profile/orders/{orderId}/review', [ProfileController::class, 'storeReview'])->name('profile.orders.review');
 });
 
-Route::get('/manager', function () {
-    return 'Кабинет менеджера';
-})->middleware(['auth', 'role:manager']);
+Route::middleware(['auth', 'role:manager,admin'])->group(function () {
+    Route::get('/manager', [ManagerController::class, 'index'])->name('manager.index');
+    Route::post('/manager/orders/{orderId}/update', [ManagerController::class, 'updateOrderStatus'])->name('manager.orders.update');
+    Route::post('/manager/dishes/{dishId}/toggle', [ManagerController::class, 'toggleDishAvailability'])->name('manager.dishes.toggle');
+});
 
 Route::get('/courier', function () {
     return 'Кабинет курьера';
