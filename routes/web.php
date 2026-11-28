@@ -5,6 +5,8 @@ use App\Http\Controllers\CartController;
 use App\Http\Controllers\MenuController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ManagerController;
+use App\Http\Controllers\CourierController;
+use App\Http\Controllers\AdminController;
 use Illuminate\Support\Facades\Route;
 
 
@@ -35,10 +37,14 @@ Route::middleware(['auth', 'role:manager,admin'])->group(function () {
     Route::post('/manager/dishes/{dishId}/toggle', [ManagerController::class, 'toggleDishAvailability'])->name('manager.dishes.toggle');
 });
 
-Route::get('/courier', function () {
-    return 'Кабинет курьера';
-})->middleware(['auth', 'role:courier']);
+Route::middleware(['auth', 'role:courier,admin'])->group(function () {
+    Route::get('/courier', [CourierController::class, 'index'])->name('courier.index');
+    Route::post('/courier/orders/{orderId}/complete', [CourierController::class, 'completeDelivery'])->name('courier.orders.complete');
+});
 
-Route::get('/admin', function () {
-    return 'Админ-панель';
-})->middleware(['auth', 'role:admin']);
+Route::middleware(['auth', 'role:admin'])->group(function () {
+    Route::get('/admin', [AdminController::class, 'index'])->name('admin.index');
+    Route::post('/admin/users/{userId}', [AdminController::class, 'updateUser'])->name('admin.users.update');
+    Route::post('/admin/categories', [AdminController::class, 'storeCategory'])->name('admin.categories.store');
+    Route::post('/admin/dishes', [AdminController::class, 'storeDish'])->name('admin.dishes.store');
+});
