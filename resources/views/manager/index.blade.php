@@ -129,7 +129,7 @@
                                 <td class="text-start text-white" style="font-size: 13px; padding: 16px 8px;">
                                     {{ $order->items->map(function ($i) { return $i->dish->name ?? 'Блюдо'; })->implode(', ') }}
                                 </td>
-                                <td class="text-end fw-semibold text-white" style="font-size: 14px; padding: 16px 8px;">
+                                <td class="text-end fw-semibold text-white text-nowrap" style="font-size: 14px; padding: 16px 8px;">
                                     {{ number_format($order->items->sum(function ($i) { return $i->price_at_order * $i->quantity; }) + ($order->delivery_price ?? 0), 0, ',', ' ') }} ₽
                                 </td>
                                 <td class="text-start" style="padding: 16px 8px;">
@@ -350,15 +350,15 @@
             el.classList.add('d-none');
         });
         document.querySelectorAll('.nav-pills .nav-link').forEach(function(link) {
-            link.classList.remove('bg-accent', 'text-white');
-            link.classList.add('text-secondary');
+            link.style.setProperty('background', 'transparent', 'important');
+            link.style.setProperty('color', '#9CA3AF', 'important');
             link.querySelector('span').style.color = '#9CA3AF';
         });
 
         document.getElementById('manager-tab-' + tabName).classList.remove('d-none');
 
-        element.classList.remove('text-secondary');
-        element.classList.add('bg-accent', 'text-white');
+        element.style.setProperty('background-color', '#FF3126', 'important');
+        element.style.setProperty('color', '#FFFFFF', 'important');
         element.querySelector('span').style.color = '#FFFFFF';
         return false;
     }
