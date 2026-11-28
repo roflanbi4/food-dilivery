@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Role;
+use App\Models\Review;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -12,12 +13,27 @@ class AuthController extends Controller
 {
     public function showLogin()
     {
-        return view('auth.login');
+        return $this->showAuthPage('login');
     }
 
     public function showRegister()
     {
-        return view('auth.register');
+        return $this->showAuthPage('register');
+    }
+
+    /** Общая страница входа/регистрации с отзывами */
+    protected function showAuthPage(string $activeTab)
+    {
+        $reviews = Review::with('user', 'dish')->orderByDesc('created_at')->take(5)->get();
+        $avgRating = Review::avg('rating') ?? 0;
+        $reviewsCount = Review::count();
+
+        return view('auth.login', [
+            'activeTab'   => $activeTab,
+            'reviews'     => $reviews,
+            'avgRating'   => round($avgRating, 1),
+            'reviewsCount'=> $reviewsCount,
+        ]);
     }
 
     public function login(Request $request)

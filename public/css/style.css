@@ -428,6 +428,58 @@ body {
     background: #22C55E !important;
 }
 
+/* ---------- Auth страница: переключатель вкладок ---------- */
+.auth-tabs {
+    display: flex;
+    overflow: hidden;
+    border-radius: 10px;
+    height: 48px;
+}
+.auth-tab {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 13px;
+    height: 40px;
+    cursor: pointer;
+    position: relative;
+    transition: background-color 0.2s, color 0.2s;
+}
+.auth-tab input { display: none; }
+
+.active-tab {
+    background-color: #FF3126 !important;
+    color: #FFFFFF !important;
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+.inactive-tab {
+    background-color: #121214;
+    color: #9CA3AF;
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+/* ---------- Auth страница: звёзды рейтинга ---------- */
+.star-rating span,
+.text-accent {
+    color: #FF3126 !important;
+}
+
+.star-rating span {
+    cursor: pointer;
+    margin-right: 6px;
+    user-select: none;
+}
+
+/* ---------- Плейсхолдеры полей ввода ---------- */
+.form-control-dark::placeholder {
+    color: #6B7280 !important;
+}
+
 /* ---------- Кнопка оформления: красная на всю ширину ---------- */
 .btn-order-accent {
     background-color: var(--accent);
