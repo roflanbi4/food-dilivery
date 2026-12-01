@@ -17,10 +17,12 @@ Route::post('/cart/update/{item}', [CartController::class, 'update'])->middlewar
 Route::post('/cart/remove/{item}', [CartController::class, 'remove'])->middleware(['auth', 'role:client'])->name('cart.remove');
 Route::post('/cart/checkout', [CartController::class, 'checkout'])->middleware(['auth', 'role:client'])->name('cart.checkout');
 
-Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
-Route::post('/login', [AuthController::class, 'login']);
-Route::post('/register', [AuthController::class, 'register'])->name('register');
-Route::get('/register', [AuthController::class, 'showRegister'])->name('register.form');
+Route::middleware('guest')->group(function () {
+    Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+    Route::post('/login', [AuthController::class, 'login']);
+    Route::post('/register', [AuthController::class, 'register'])->name('register');
+    Route::get('/register', [AuthController::class, 'showRegister'])->name('register.form');
+});
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
 Route::middleware(['auth', 'role:client'])->group(function () {

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Dish;
 use App\Models\Role;
 use App\Models\Review;
 use App\Models\User;
@@ -27,12 +28,14 @@ class AuthController extends Controller
         $reviews = Review::with('user', 'dish')->orderByDesc('created_at')->take(5)->get();
         $avgRating = Review::avg('rating') ?? 0;
         $reviewsCount = Review::count();
+        $dishesWithReviews = Dish::with(['reviews.user'])->get();
 
         return view('auth.login', [
-            'activeTab'   => $activeTab,
-            'reviews'     => $reviews,
-            'avgRating'   => round($avgRating, 1),
-            'reviewsCount'=> $reviewsCount,
+            'activeTab'      => $activeTab,
+            'reviews'        => $reviews,
+            'avgRating'      => round($avgRating, 1),
+            'reviewsCount'   => $reviewsCount,
+            'dishesWithReviews'=> $dishesWithReviews,
         ]);
     }
 

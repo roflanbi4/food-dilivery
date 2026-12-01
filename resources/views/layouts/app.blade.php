@@ -11,7 +11,11 @@
     <!-- Bootstrap 5.3 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 
-    <!-- Custom dark theme CSS -->
+    <!-- Custom dark theme CSS (modular) -->
+    <link href="{{ asset('css/variables.css') }}" rel="stylesheet">
+    <link href="{{ asset('css/utilities.css') }}" rel="stylesheet">
+    <link href="{{ asset('css/components.css') }}" rel="stylesheet">
+    <link href="{{ asset('css/layout.css') }}" rel="stylesheet">
     <link href="{{ asset('css/style.css') }}" rel="stylesheet">
 </head>
 <body class="bg-dark">
@@ -20,16 +24,16 @@
     <nav class="navbar navbar-expand-lg navbar-custom">
         <div class="container">
             <a class="navbar-brand d-flex align-items-center gap-2" href="/">
-                <img src="{{ asset('images/logo.svg') }}" alt="БыстроЕм" style="width: auto; height: 32px;" />
+                <img src="{{ asset('images/logo.svg') }}" alt="БыстроЕм" class="logo-img" />
                 <span class="logo-accent fs-4 ms-2">БыстроЕм</span>
             </a>
             <!-- Address block -->
             <div class="d-flex flex-column me-3 mb-2 mb-lg-0">
                 <span class="small fw-semibold">г. Тюмень, ул. Ленина, 25</span>
-                <span class="text-secondary" style="font-size: 11px;">Доставим за 25 минут</span>
+                <span class="text-secondary fs-11">Доставим за 25 минут</span>
             </div>
             <!-- Search (center) -->
-            <form action="/" method="GET" class="d-none d-lg-flex mx-auto" style="max-width: 420px; width: 100%;">
+            <form action="/" method="GET" class="d-none d-lg-flex mx-auto banner-search">
                 <input type="text" name="search" class="form-control form-control-dark" placeholder="Найти любимое блюдо" value="{{ request('search') }}">
             </form>
             <div class="collapse navbar-collapse">
@@ -84,5 +88,9 @@
 
     <!-- Bootstrap 5.3 JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Custom app JS -->
+    <script src="{{ asset('js/app.js') }}"></script>
+    @stack('scripts')
 </body>
 </html>

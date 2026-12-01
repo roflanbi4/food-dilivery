@@ -1,0 +1,105 @@
+/* ==========================================
+   БыстроЕм — Компоненты (кнопки, бейджи, таблицы, навигация)
+   ========================================== */
+
+/* ---------- Бейджи-статусы (soft) ---------- */
+.badge-soft-success {
+    background-color: rgba(34, 197, 94, 0.15) !important;
+    color: #22C55E !important;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 6px 12px;
+    border-radius: 7px;
+}
+.badge-soft-danger {
+    background-color: rgba(255, 49, 38, 0.15) !important;
+    color: #FF3126 !important;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 6px 12px;
+    border-radius: 7px;
+}
+.badge-soft-success-sm {
+    background-color: rgba(34, 197, 94, 0.15) !important;
+    color: #22C55E !important;
+    font-size: 10px;
+    font-weight: 500;
+    padding: 4px 8px;
+    border-radius: 7px;
+}
+
+/* ---------- Таблицы (дашборды) ---------- */
+.table-dashboard {
+    --bs-table-bg: #1C1C1F;
+    --bs-table-border-color: #2C2C30;
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+.table-dashboard th {
+    color: #9CA3AF !important;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 12px 8px;
+    border: none;
+}
+.table-dashboard td {
+    padding: 16px 8px;
+}
+.table-dashboard tbody tr {
+    border-bottom: 1px solid #2C2C30;
+}
+
+/* ---------- KPI-карточки ---------- */
+.kpi-label { font-size: 12px; color: #9CA3AF !important; margin: 0; }
+.kpi-value { font-size: 28px; font-weight: 700; color: #FFFFFF !important; margin: 0; }
+.kpi-value-sm { font-size: 19px; font-weight: 700; color: #FFFFFF !important; margin: 0; }
+
+/* ---------- Кнопки-пилюли ---------- */
+.btn-pill-sm { font-weight: 600; font-size: 13px; padding: 8px 16px; border-radius: 10px; }
+.btn-pill-md { font-weight: 600; font-size: 13px; padding: 10px 24px; border-radius: 10px; }
+.btn-pill-lg { font-weight: 700; font-size: 16px; padding: 14px 24px; border-radius: 12px; }
+.btn-pill-xs { font-weight: 600; font-size: 13px; padding: 6px 16px; border-radius: 10px; }
+.btn-link-danger { color: #FF3126 !important; font-size: 12px; font-weight: 500; background: transparent; border: none; padding: 0; cursor: pointer; text-decoration: none; }
+.btn-ghost { background-color: #121214; border: none; color: #FFFFFF !important; font-weight: 600; font-size: 13px; padding: 6px 16px; border-radius: 10px; }
+.btn-outline-surface { background-color: #1C1C1F; border: 1px solid #2C2C30; color: #FFFFFF !important; font-weight: 600; font-size: 13px; padding: 8px 16px; border-radius: 10px; }
+.btn-logout { background: transparent; border: none; color: #9CA3AF !important; font-size: 13px; font-weight: 500; padding: 0; text-decoration: none; }
+
+/* ---------- Навигация вкладок ---------- */
+.nav-pill { font-weight: 600; font-size: 14px; border: none; }
+.nav-pill.active-tab {
+    background-color: var(--accent) !important;
+    color: #FFFFFF !important;
+}
+.nav-pill:not(.active-tab) {
+    background-color: transparent !important;
+    color: #9CA3AF !important;
+}
+
+/* ---------- Карта маршрута ---------- */
+.route-map { background-color: #141417; border: 1px solid #2C2C30; border-radius: 14px; height: 220px; position: relative; overflow: hidden; }
+.route-info-chip { position: absolute; top: 12px; right: 12px; background-color: #1C1C1F; border: 1px solid #2C2C30; border-radius: 8px; padding: 6px 12px; font-size: 12px; color: #FFFFFF; }
+.route-block { background-color: #121214; border-radius: 12px; padding: 16px; }
+.route-label { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: #9CA3AF !important; margin: 0; }
+.route-value { font-size: 14px; font-weight: 600; color: #FFFFFF !important; margin: 0; }
+.route-sub { font-size: 13px; color: #9CA3AF !important; margin: 0; }
+
+/* ---------- Формы: мелкий select ---------- */
+.form-select-xs { font-size: 12px; border-radius: 8px; }
+
+/* ---------- Изображения ---------- */
+.img-thumb-44 { width: 44px; height: 44px; border-radius: 12px; object-fit: cover; }
+.img-thumb-28 { width: 28px; height: 28px; border-radius: 8px; object-fit: cover; }
+.logo-img { width: auto; height: 32px; }
+.rank-badge { background-color: #121214; font-size: 11px; font-weight: 700; width: 20px; text-align: center; }
+.avatar-initial { color: #FFFFFF; font-size: 13px; }
+
+/* ---------- Прочее ---------- */
+.card-active-border { border: 1px solid #FF3126 !important; }
+.btn-qty-square { width: 40px; height: 40px; }
+.cart-item-img { width: 48px; height: 48px; object-fit: cover; }
+.progress-bar-steps { height: 4px; border-radius: 2px; background: #2C2C30; }
+.progress-bar-steps.progress-active { background: #22C55E; }
+
+/* ---------- Контейнер графика ---------- */
+.chart-container { height: 200px; }

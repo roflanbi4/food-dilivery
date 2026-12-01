@@ -1,0 +1,35 @@
+/* ==========================================
+   БыстроЕм — Dark Theme (Bootstrap 5)
+   CSS-переменные и базовые стили
+   ========================================== */
+
+/* ---------- CSS-переменные ---------- */
+:root {
+    --bg-main: #121214;
+    --bg-surface: #1C1C1F;
+    --accent: #FF3126;
+    --accent-hover: #D9261C;
+    --success: #22C55E;
+    --text-main: #FFFFFF;
+    --text-secondary: #9CA3AF;
+    --border-color: #2C2C30;
+    --error-bg: #F87171;
+    --error-text: #EF4444;
+}
+
+html, body, main {
+    background-color: #0E0E10 !important;
+}
+
+body {
+    background-color: #121214 !important;
+    color: #FFFFFF !important;
+    font-family: 'Inter', sans-serif !important;
+}
+
+.container-custom {
+    width: 100%;
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 0 16px;
+}

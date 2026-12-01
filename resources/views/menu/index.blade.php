@@ -26,7 +26,7 @@
         <div class="col-lg-8">
 
             <!-- Баннер акций -->
-            <div class="banner-promo rounded-16 p-4 mb-4 text-white d-flex align-items-center justify-content-between" style="min-height: 180px; overflow: hidden;">
+            <div class="banner-promo rounded-16 p-4 mb-4 text-white d-flex align-items-center justify-content-between banner-promo-height">
                 <div class="me-4">
                     <h6 class="text-white mb-1 fw-bold small text-uppercase">ВКУСНЫЕ ВЫХОДНЫЕ</h6>
                     <h3 class="mb-1 fw-bold">Скидка до 30%</h3>
@@ -37,8 +37,8 @@
                     $burgerImagePath = public_path('images/dishes/cheeseburger.jpg');
                     $burgerImageSrc = file_exists($burgerImagePath) ? asset('images/dishes/cheeseburger.jpg') : asset('images/dishes/placeholder.svg');
                 @endphp
-                <div class="ms-auto d-none d-lg-block" style="width: 220px; height: 100%; display: flex; align-items: flex-end;">
-                    <img src="{{ $burgerImageSrc }}" alt="Бургер" style="width: 100%; height: auto; max-height: 160px; object-fit: contain; object-position: bottom center;">
+                <div class="ms-auto d-none d-lg-block banner-img-wrap">
+                    <img src="{{ $burgerImageSrc }}" alt="Бургер" class="banner-img" />
                 </div>
             </div>
 
@@ -72,7 +72,7 @@
                             $dishImageSrc = file_exists($dishImagePath) ? asset('images/' . $dish->image_url) : asset('images/dishes/placeholder.svg');
                         @endphp
                         <div class="ratio ratio-4x3 overflow-hidden position-relative">
-                            <img src="{{ $dishImageSrc }}" class="card-img-top object-fit-cover" alt="{{ $dish->name }}" style="{{ !$dish->is_available ? 'filter: brightness(0.45);' : '' }}">
+                            <img src="{{ $dishImageSrc }}" class="card-img-top object-fit-cover dish-img{{ !$dish->is_available ? ' dish-unavailable' : '' }}" alt="{{ $dish->name }}">
                             @if (!$dish->is_available)
                                 <div class="dish-unavailable-overlay position-absolute top-50 start-50 translate-middle d-flex align-items-center justify-content-center">
                                     <span class="unavailable-badge">Нет в наличии (Стоп-лист)</span>
@@ -97,13 +97,13 @@
 
                                 <div class="d-inline">
                                     @if (!Auth::check() || Auth::user()->role->code !== 'client')
-                                        <button class="btn btn-accent rounded-10 p-0" style="width:40px;height:40px;" disabled>+</button>
+                                        <button class="btn btn-accent rounded-10 p-0 btn-qty-square" disabled>+</button>
                                     @elseif (!$dish->is_available)
-                                        <button class="btn btn-dark-outline rounded-10 p-0" style="width:40px;height:40px;" disabled>+</button>
+                                        <button class="btn btn-dark-outline rounded-10 p-0 btn-qty-square" disabled>+</button>
                                     @else
                                         <form action="{{ route('cart.add', $dish->dish_id) }}" method="POST" class="d-inline">
                                             @csrf
-                                            <button type="submit" class="btn btn-accent rounded-10 p-0" style="width:40px;height:40px;">+</button>
+                                            <button type="submit" class="btn btn-accent rounded-10 p-0 btn-qty-square">+</button>
                                         </form>
                                     @endif
                                 </div>
@@ -137,9 +137,9 @@
                                         $itemImageSrc = file_exists($itemImagePath) ? asset('images/' . $item->dish->image_url) : asset('images/dishes/placeholder.svg');
                                     @endphp
                                     <div class="d-flex align-items-center gap-2 mb-3">
-                                        <img src="{{ $itemImageSrc }}" alt="{{ $item->dish->name }}" class="rounded-3" style="width:48px;height:48px;object-fit:cover;">
-                                        <div class="flex-grow-1" style="min-width:0;">
-                                            <div class="fw-semibold small text-truncate-2" style="line-height:1.25;">{{ $item->dish->name }}</div>
+                                        <img src="{{ $itemImageSrc }}" alt="{{ $item->dish->name }}" class="rounded-3 cart-item-img">
+                                        <div class="flex-grow-1 min-w-0">
+                                            <div class="fw-semibold small text-truncate-2 lh-125">{{ $item->dish->name }}</div>
                                             <div class="text-secondary small">{{ number_format($item->dish->price, 0, ',', ' ') }} ₽</div>
                                         </div>
                                         <div class="d-flex align-items-center gap-2 cart-qty-box">
@@ -227,7 +227,7 @@
                                                 $isDone = $stageStep < $currentStep;
                                             @endphp
                                             <div class="flex-1 text-center">
-                                                <div style="height:4px;border-radius:2px;background:{{ $isActive || $isDone ? '#22C55E' : '#2C2C30' }};"></div>
+                                                <div class="progress-bar-steps{{ $isActive || $isDone ? ' progress-active' : '' }}"></div>
                                                 <div class="small mt-2 {{ $isActive || $isDone ? 'text-success fw-semibold' : 'text-secondary' }}">{{ $label }}</div>
                                             </div>
                                         @endforeach

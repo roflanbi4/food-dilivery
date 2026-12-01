@@ -1,0 +1,55 @@
+/* ==========================================
+   БыстроЕм — Утилиты (tipografija, цвета, рамки)
+   ========================================== */
+
+/* ---------- Типографика ---------- */
+.fs-32 { font-size: 32px !important; }
+.fs-28 { font-size: 28px !important; }
+.fs-24 { font-size: 24px !important; }
+.fs-22 { font-size: 22px !important; }
+.fs-20 { font-size: 20px !important; }
+.fs-19 { font-size: 19px !important; }
+.fs-18 { font-size: 18px !important; }
+.fs-16 { font-size: 16px !important; }
+.fs-15 { font-size: 15px !important; }
+.fs-14 { font-size: 14px !important; }
+.fs-13 { font-size: 13px !important; }
+.fs-12 { font-size: 12px !important; }
+.fs-11 { font-size: 11px !important; }
+.fs-10 { font-size: 10px !important; }
+.fw-medium { font-weight: 500 !important; }
+.lh-1 { line-height: 1 !important; }
+.ls-05 { letter-spacing: 0.5px; }
+
+/* ---------- Цвета текста ---------- */
+.text-secondary { color: #9CA3AF !important; }
+.text-success-soft { color: #22C55E !important; }
+.text-success { color: #22C55E !important; }
+
+/* ---------- Фон и рамки ---------- */
+.bg-dark-surface { background-color: #121214 !important; }
+.bg-main-surface { background-color: #1C1C1F !important; }
+.border-border-color { border-color: #2C2C30 !important; }
+
+/* ---------- Скругления ---------- */
+.rounded-10 { border-radius: 10px !important; }
+.rounded-12 { border-radius: 12px !important; }
+.rounded-7 { border-radius: 7px !important; }
+
+/* ---------- Лейблы форм ---------- */
+.label-muted { font-size: 12px; font-weight: 500; color: #9CA3AF !important; }
+.label-light { font-size: 13px; font-weight: 500; color: #FFFFFF !important; }
+.label-sm-light { font-size: 12px; font-weight: 500; color: #FFFFFF !important; }
+.label-form { color: #FFFFFF !important; font-size: 13px; font-weight: 500; }
+
+/* ---------- Ссылки ---------- */
+.link-accent { color: #FF3126; font-size: 13px; text-decoration: none; }
+.link-accent:hover { color: #D9261C; text-decoration: none; }
+
+/* ---------- Утилиты ---------- */
+.max-w-200 { max-width: 200px; }
+.min-w-0 { min-width: 0; }
+
+.gap-8 { gap: 8px; }
+.gap-16 { gap: 16px; }
+.gap-24 { gap: 24px; }

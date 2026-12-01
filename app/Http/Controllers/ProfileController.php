@@ -105,17 +105,19 @@ class ProfileController extends Controller
             'comment' => 'nullable|string',
         ]);
 
-        // Берем первое блюдо из заказа для dish_id
-        $dishId = $order->items->first()?->dish_id ?? null;
+        // Создаём отзыв для каждого уникального блюда из заказа
+        $dishIds = $order->items->pluck('dish_id')->unique();
 
-        Review::create([
-            'user_id'      => Auth::id(),
-            'order_id'     => $order->order_id,
-            'dish_id'      => $dishId,
-            'rating'       => $data['rating'],
-            'comment'      => $data['comment'] ?? null,
-            'created_at'   => now(),
-        ]);
+        foreach ($dishIds as $dishId) {
+            Review::create([
+                'user_id'      => Auth::id(),
+                'order_id'     => $order->order_id,
+                'dish_id'      => $dishId,
+                'rating'       => $data['rating'],
+                'comment'      => $data['comment'] ?? null,
+                'created_at'   => now(),
+            ]);
+        }
 
         return back()->with('success', 'Отзыв сохранён!');
     }

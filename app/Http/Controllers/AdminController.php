@@ -70,11 +70,28 @@ class AdminController extends Controller
             'description'  => 'nullable|string',
             'price'        => 'required|numeric|min:1',
             'weight_g'     => 'nullable|integer',
+            'image'        => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
         ]);
+
+        unset($validated['image']);
+
+        $imagePath = 'dishes/cheeseburger.jpg'; // дефолтное изображение
+
+        if ($request->hasFile('image')) {
+            $filename = time() . '_' . $request->file('image')->getClientOriginalName();
+
+            $destination = public_path('images/dishes');
+            if (!file_exists($destination)) {
+                mkdir($destination, 0755, true);
+            }
+
+            $request->file('image')->move($destination, $filename);
+            $imagePath = 'dishes/' . $filename;
+        }
 
         $dish = Dish::create(array_merge($validated, [
             'is_available' => true,
-            'image_url'    => 'dishes/cheeseburger.jpg',  // дефолтное изображение
+            'image_url'    => $imagePath,
         ]));
 
         return back()->with('success', 'Блюдо добавлено в меню');

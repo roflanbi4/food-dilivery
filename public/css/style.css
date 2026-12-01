@@ -1,6 +1,6 @@
-/* ==========================================
-   БыстроЕм — Dark Theme (Bootstrap 5)
-   Основано на дизайне Figma: цвета, шрифт, скругления
+﻿/* ==========================================
+   ыстром — Dark Theme (Bootstrap 5)
+   сновано на дизайне Figma: цвета, шрифт, скругления
    ========================================== */
 
 /* ---------- CSS-переменные ---------- */
@@ -17,13 +17,15 @@
     --error-text: #EF4444;
 }
 
+html, body, main {
+    background-color: #0E0E10 !important;
+}
 body {
     background-color: #121214 !important;
     color: #FFFFFF !important;
     font-family: 'Inter', sans-serif !important;
 }
 
-/* ---------- Контейнер ---------- */
 .container-custom {
     width: 100%;
     max-width: 1320px;
@@ -31,71 +33,46 @@ body {
     padding: 0 16px;
 }
 
-/* ---------- Навигационная панель ---------- */
 .navbar-custom {
     background-color: var(--bg-surface);
     border-bottom: 1px solid var(--border-color);
     position: relative;
     z-index: 1030;
 }
-
 .navbar-custom .logo-accent {
     color: var(--accent);
     font-weight: 700;
 }
-
 .navbar-custom .nav-link {
     color: var(--text-secondary);
     transition: color 0.2s;
 }
-
 .navbar-custom .nav-link:hover {
     color: var(--text-main);
 }
-
 .navbar-custom .nav-link.active {
     color: var(--accent);
 }
 
-/* ---------- Карточки ---------- */
 .card-custom {
-    background-color: var(--bg-surface);
+    background-color: #18181B !important;
     border: 1px solid var(--border-color);
     border-radius: 16px;
 }
-
-/* ---------- Жёсткий контраст внутри карточек ---------- */
-.card-custom,
-.card-custom span,
-.card-custom div,
-.card-custom strong,
-.card-custom b,
-.card-custom p,
-.card-custom h1,
-.card-custom h2,
-.card-custom h3,
-.card-custom h4,
-.card-custom h5,
-.card-custom h6,
-.card-custom .card-title,
-.card-custom .dish-price,
-.card-custom label,
-.card-custom .form-label {
+.card-custom, .card-custom span, .card-custom div, .card-custom strong, .card-custom b,
+.card-custom h1, .card-custom h2, .card-custom h3, .card-custom h4, .card-custom h5, .card-custom h6,
+.card-custom .card-title, .card-custom .dish-price, .card-custom label, .card-custom .form-label {
     color: #FFFFFF !important;
 }
-.card-custom .text-secondary,
-.card-custom .text-muted {
+.card-custom .text-secondary, .card-custom .text-muted {
     color: #9CA3AF !important;
 }
 
-/* ---------- Баннер акций: явный градиент ---------- */
 .banner-promo {
     background: linear-gradient(90deg, #FF3126 0%, #D9261C 100%) !important;
     border-radius: 16px;
     color: #FFFFFF !important;
 }
-
-/* ---------- Кнопка на баннере: белая ---------- */
 .banner-promo .btn {
     background-color: #FFFFFF !important;
     color: #121214 !important;
@@ -104,7 +81,6 @@ body {
     border: none !important;
 }
 
-/* ---------- Чипы категорий: тёмные пилюли ---------- */
 .category-chip {
     background-color: #1C1C1F;
     border: 1px solid #2C2C30;
@@ -121,25 +97,20 @@ body {
     color: #FFFFFF !important;
 }
 
-/* ---------- Тёмный select ---------- */
-.form-select,
-.form-select-dark {
+.form-select, .form-select-dark {
     background-color: #121214 !important;
     color: #FFFFFF !important;
     border: 1px solid #2C2C30 !important;
     border-radius: 10px !important;
     padding: 8px 14px !important;
 }
-
-.form-select:focus,
-.form-select-dark:focus {
+.form-select:focus, .form-select-dark:focus {
     background-color: #121214 !important;
     border-color: var(--accent) !important;
     color: #FFFFFF !important;
     box-shadow: 0 0 0 3px rgba(255, 49, 38, 0.15) !important;
 }
 
-/* ---------- Рейтинг бейдж поверх фото ---------- */
 .rating-badge {
     position: absolute;
     top: 8px;
@@ -153,7 +124,6 @@ body {
     z-index: 2;
 }
 
-/* ---------- Стоп-лист оверлей ---------- */
 .dish-unavailable-overlay {
     position: absolute;
     top: 50%;
@@ -166,7 +136,6 @@ body {
     z-index: 3;
     white-space: nowrap;
 }
-
 .dish-unavailable-overlay .unavailable-text {
     background: #FFFFFF;
     color: #121214;
@@ -177,7 +146,6 @@ body {
     text-transform: uppercase;
 }
 
-/* ---------- Акцентные кнопки ---------- */
 .btn-accent {
     background-color: var(--accent);
     border-color: var(--accent);
@@ -185,23 +153,19 @@ body {
     font-weight: 600;
     transition: background-color 0.2s, border-color 0.2s;
 }
-
 .btn-accent:hover:not(:disabled) {
     background-color: var(--accent-hover);
     border-color: var(--accent-hover);
 }
-
 .btn-accent:focus-visible {
     outline: 2px solid var(--text-main);
     outline-offset: 2px;
 }
-
 .btn-accent:disabled {
     opacity: 0.65;
     cursor: not-allowed;
 }
 
-/* ---------- Вторичные кнопки (outline) ---------- */
 .btn-dark-outline {
     background-color: transparent;
     border: 1px solid var(--border-color);
@@ -209,18 +173,15 @@ body {
     font-weight: 500;
     transition: background-color 0.2s, border-color 0.2s;
 }
-
 .btn-dark-outline:hover:not(:disabled) {
     background-color: var(--bg-surface);
     border-color: var(--text-main);
 }
-
 .btn-dark-outline:focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 2px;
 }
 
-/* ---------- Темные поля ввода ---------- */
 .form-control-dark {
     background-color: #121214 !important;
     color: #FFFFFF !important;
@@ -228,47 +189,39 @@ body {
     border-radius: 10px !important;
     padding: 8px 14px !important;
 }
-
 .form-control-dark:focus {
     background-color: #121214 !important;
     border-color: var(--accent) !important;
     color: #FFFFFF !important;
     box-shadow: 0 0 0 3px rgba(255, 49, 38, 0.15) !important;
 }
-
 .form-control-dark:-webkit-autofill {
     -webkit-box-shadow: 0 0 0 1000px #1C1C1F inset !important;
     -webkit-text-fill-color: #FFFFFF !important;
 }
-
 .form-control-dark::placeholder {
     color: #9CA3AF !important;
 }
 
-/* ---------- Бейджи статусов ---------- */
 .badge-status {
     padding: 4px 10px;
     border-radius: 20px;
     font-size: 11px;
     font-weight: 600;
 }
-
 .badge-status--available {
     background-color: rgba(34, 197, 94, 0.15);
     color: var(--success);
 }
-
 .badge-status--unavailable {
     background-color: rgba(248, 113, 113, 0.15);
     color: var(--error-text);
 }
 
-/* ---------- Стоп-лист (темнение карточки) ---------- */
 .card-stopper {
     position: relative;
     overflow: hidden;
 }
-
 .card-stopper::before {
     content: '';
     position: absolute;
@@ -279,7 +232,6 @@ body {
     background: linear-gradient(180deg, rgba(0,0,0,0.4) 0%, transparent 100%);
     pointer-events: none;
 }
-
 .card-stopper .unavailable-label {
     position: absolute;
     top: 12px;
@@ -293,7 +245,6 @@ body {
     text-transform: uppercase;
 }
 
-/* ---------- Плашка стоп-листа на карточке ---------- */
 .unavailable-badge {
     background: rgba(18, 18, 20, 0.88) !important;
     border: 1px solid #2C2C30 !important;
@@ -307,128 +258,52 @@ body {
     display: inline-block;
 }
 
-/* ---------- Флеш-сообщения ---------- */
 .alert-flash {
     background-color: var(--bg-surface);
     border: 1px solid var(--border-color);
     color: var(--text-main);
 }
 
-/* ---------- Адаптивные отступы ---------- */
 .gap-8 { gap: 8px; }
 .gap-16 { gap: 16px; }
 .gap-24 { gap: 24px; }
 
-/* ---------- Скрытый скролл ---------- */
 .scrollbar-thin::-webkit-scrollbar { width: 8px; height: 8px; }
 .scrollbar-thin::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 4px; }
 .scrollbar-thin::-webkit-scrollbar-track { background: var(--bg-surface); }
 
-/* ---------- Таблицы ---------- */
-.table-custom th,
-.table-custom td {
+.table-custom th, .table-custom td {
     border-color: var(--border-color);
     color: var(--text-secondary);
 }
-
 .table-custom thead th {
     background-color: var(--bg-surface);
     border-bottom: 2px solid var(--accent);
     color: var(--text-main);
 }
 
-/* ---------- Ссылки акцентного цвета ---------- */
 .text-accent {
     color: #FF3126 !important;
     text-decoration: none !important;
 }
 
-/* ---------- Компактный блок − 1 + в корзине ---------- */
-.cart-qty-box {
-    background: #121214;
-    border: 1px solid #2C2C30;
-    border-radius: 8px;
-    padding: 2px 4px;
-    display: inline-flex;
-    align-items: center;
-    gap: 2px;
-}
+.rating-stars { color: #FF3126 !important; }
 
-.btn-qty {
-    width: 26px;
-    height: 26px;
-    padding: 0;
-    border: none;
-    border-radius: 6px;
-    background: #1C1C1F;
+.btn-order-accent {
+    background-color: var(--accent);
+    border-color: var(--accent);
     color: #FFFFFF;
     font-weight: 700;
-    font-size: 14px;
-    line-height: 1;
-}
-
-.btn-qty:hover:not(:disabled) {
-    background: var(--accent);
-    color: #FFFFFF;
-}
-
-/* ---------- Кнопки-переключатели оплаты ---------- */
-.btn-pay {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
     width: 100%;
-    padding: 8px 14px;
+    padding: 12px;
     border-radius: 10px;
-    border: 1px solid #2C2C30;
-    background: #121214;
+}
+.btn-order-accent:hover:not(:disabled) {
+    background-color: var(--accent-hover);
+    border-color: var(--accent-hover);
     color: #FFFFFF;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background-color 0.2s, border-color 0.2s, box-shadow 0.2s;
 }
 
-.btn-pay:hover {
-    background: #1C1C1F;
-    border-color: #9CA3AF;
-}
-
-.btn-check:checked + .btn-pay,
-.btn-pay.active {
-    background: #FF3126 !important;
-    border-color: #FF3126 !important;
-    color: #FFFFFF !important;
-    box-shadow: 0 0 0 3px rgba(255, 49, 38, 0.25);
-}
-
-.btn-check:focus-visible + .btn-pay {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-}
-
-/* ---------- Двухстрочное обрезание названия ---------- */
-.text-truncate-2 {
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-}
-
-/* ---------- Прогресс заказа ---------- */
-.order-progress {
-    width: 100%;
-}
-
-.order-progress .progress-step {
-    background: #1C1C1F !important;
-}
-
-.order-progress .progress-step.bg-success {
-    background: #22C55E !important;
-}
-
-/* ---------- Auth страница: переключатель вкладок ---------- */
 .auth-tabs {
     display: flex;
     overflow: hidden;
@@ -455,7 +330,6 @@ body {
     border-radius: 10px;
     font-weight: 600;
 }
-
 .inactive-tab {
     background-color: #121214;
     color: #9CA3AF;
@@ -463,36 +337,189 @@ body {
     font-weight: 600;
 }
 
-/* ---------- Auth страница: звёзды рейтинга ---------- */
-.star-rating span,
-.text-accent {
+.star-rating span, .text-accent {
     color: #FF3126 !important;
 }
-
 .star-rating span {
     cursor: pointer;
     margin-right: 6px;
     user-select: none;
 }
 
-/* ---------- Плейсхолдеры полей ввода ---------- */
 .form-control-dark::placeholder {
     color: #6B7280 !important;
 }
 
-/* ---------- Кнопка оформления: красная на всю ширину ---------- */
-.btn-order-accent {
-    background-color: var(--accent);
-    border-color: var(--accent);
-    color: #FFFFFF;
-    font-weight: 700;
-    width: 100%;
-    padding: 12px;
-    border-radius: 10px;
+/* ==========================================
+   ТТЫ  ТЫ  Ш
+   ========================================== */
+
+/* ---------- Типографика ---------- */
+.fs-32 { font-size: 32px !important; }
+.fs-28 { font-size: 28px !important; }
+.fs-24 { font-size: 24px !important; }
+.fs-22 { font-size: 22px !important; }
+.fs-20 { font-size: 20px !important; }
+.fs-19 { font-size: 19px !important; }
+.fs-18 { font-size: 18px !important; }
+.fs-16 { font-size: 16px !important; }
+.fs-15 { font-size: 15px !important; }
+.fs-14 { font-size: 14px !important; }
+.fs-13 { font-size: 13px !important; }
+.fs-12 { font-size: 12px !important; }
+.fs-11 { font-size: 11px !important; }
+.fs-10 { font-size: 10px !important; }
+.fw-medium { font-weight: 500 !important; }
+.lh-1 { line-height: 1 !important; }
+.ls-05 { letter-spacing: 0.5px; }
+
+/* ---------- вета текста ---------- */
+.text-secondary { color: #9CA3AF !important; }
+.text-success-soft { color: #22C55E !important; }
+
+/* ---------- оны и рамки ---------- */
+.bg-dark-surface { background-color: #121214 !important; }
+.bg-main-surface { background-color: #1C1C1F !important; }
+.border-border-color { border-color: #2C2C30 !important; }
+
+/* ---------- Скругления ---------- */
+.rounded-10 { border-radius: 10px !important; }
+.rounded-12 { border-radius: 12px !important; }
+.rounded-7 { border-radius: 7px !important; }
+
+/* ---------- етки форм ---------- */
+.label-muted { font-size: 12px; font-weight: 500; color: #9CA3AF !important; }
+.label-light { font-size: 13px; font-weight: 500; color: #FFFFFF !important; }
+.label-sm-light { font-size: 12px; font-weight: 500; color: #FFFFFF !important; }
+
+/* ---------- Ссылки ---------- */
+.link-accent { color: #FF3126; font-size: 13px; text-decoration: none; }
+.link-accent:hover { color: #D9261C; text-decoration: none; }
+
+/* ---------- ейджи-статусы (soft) ---------- */
+.badge-soft-success {
+    background-color: rgba(34, 197, 94, 0.15) !important;
+    color: #22C55E !important;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 6px 12px;
+    border-radius: 7px;
+}
+.badge-soft-danger {
+    background-color: rgba(255, 49, 38, 0.15) !important;
+    color: #FF3126 !important;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 6px 12px;
+    border-radius: 7px;
+}
+.badge-soft-success-sm {
+    background-color: rgba(34, 197, 94, 0.15) !important;
+    color: #22C55E !important;
+    font-size: 10px;
+    font-weight: 500;
+    padding: 4px 8px;
+    border-radius: 7px;
 }
 
-.btn-order-accent:hover:not(:disabled) {
-    background-color: var(--accent-hover);
-    border-color: var(--accent-hover);
-    color: #FFFFFF;
+/* ---------- Таблицы (дашборды) ---------- */
+.table-dashboard {
+    --bs-table-bg: #1C1C1F;
+    --bs-table-border-color: #2C2C30;
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
 }
+.table-dashboard th {
+    color: #9CA3AF !important;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 12px 8px;
+    border: none;
+}
+.table-dashboard td {
+    padding: 16px 8px;
+}
+.table-dashboard tbody tr {
+    border-bottom: 1px solid #2C2C30;
+}
+
+/* ---------- KPI-карточки ---------- */
+.kpi-label { font-size: 12px; color: #9CA3AF !important; margin: 0; }
+.kpi-value { font-size: 28px; font-weight: 700; color: #FFFFFF !important; margin: 0; }
+.kpi-value-sm { font-size: 19px; font-weight: 700; color: #FFFFFF !important; margin: 0; }
+
+/* ---------- нопки-пилюли ---------- */
+.btn-pill-sm { font-weight: 600; font-size: 13px; padding: 8px 16px; border-radius: 10px; }
+.btn-pill-md { font-weight: 600; font-size: 13px; padding: 10px 24px; border-radius: 10px; }
+.btn-pill-lg { font-weight: 700; font-size: 16px; padding: 14px 24px; border-radius: 12px; }
+.btn-link-danger { color: #FF3126 !important; font-size: 12px; font-weight: 500; background: transparent; border: none; padding: 0; cursor: pointer; text-decoration: none; }
+.btn-pill-xs { font-weight: 600; font-size: 13px; padding: 6px 16px; border-radius: 10px; }
+.btn-ghost { background-color: #121214; border: none; color: #FFFFFF !important; font-weight: 600; font-size: 13px; padding: 6px 16px; border-radius: 10px; }
+.btn-outline-surface { background-color: #1C1C1F; border: 1px solid #2C2C30; color: #FFFFFF !important; font-weight: 600; font-size: 13px; padding: 8px 16px; border-radius: 10px; }
+.btn-logout { background: transparent; border: none; color: #9CA3AF !important; font-size: 13px; font-weight: 500; padding: 0; text-decoration: none; }
+
+/* ---------- авигация вкладок ---------- */
+.nav-pill { font-weight: 600; font-size: 14px; border: none; }
+
+/* ---------- арта маршрута ---------- */
+.route-map { background-color: #141417; border: 1px solid #2C2C30; border-radius: 14px; height: 220px; position: relative; overflow: hidden; }
+.route-info-chip { position: absolute; top: 12px; right: 12px; background-color: #1C1C1F; border: 1px solid #2C2C30; border-radius: 8px; padding: 6px 12px; font-size: 12px; color: #FFFFFF; }
+.route-block { background-color: #121214; border-radius: 12px; padding: 16px; }
+.route-label { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: #9CA3AF !important; margin: 0; }
+.route-value { font-size: 14px; font-weight: 600; color: #FFFFFF !important; margin: 0; }
+.route-sub { font-size: 13px; color: #9CA3AF !important; margin: 0; }
+
+/* ---------- ормы: мелкий select ---------- */
+.form-select-xs { font-size: 12px; border-radius: 8px; }
+
+/* ---------- рочее ---------- */
+.img-thumb-44 { width: 44px; height: 44px; border-radius: 12px; object-fit: cover; }
+.img-thumb-28 { width: 28px; height: 28px; border-radius: 8px; object-fit: cover; }
+.rank-badge { background-color: #121214; font-size: 11px; font-weight: 700; width: 20px; text-align: center; }
+.avatar-initial { color: #FFFFFF; font-size: 13px; }
+.card-active-border { border: 1px solid #FF3126 !important; }
+
+/* ---------- Label-формы (белые лейблы) ---------- */
+.label-form { color: #FFFFFF !important; font-size: 13px; font-weight: 500; }
+
+/* ---------- Навигация вкладок: активная / неактивная ---------- */
+.nav-pill.active-tab {
+    background-color: var(--accent) !important;
+    color: #FFFFFF !important;
+}
+.nav-pill:not(.active-tab) {
+    background-color: transparent !important;
+    color: #9CA3AF !important;
+}
+
+/* ---------- Утилиты ---------- */
+.max-w-200 { max-width: 200px; }
+.min-w-0 { min-width: 0; }
+
+/* ---------- Логотип ---------- */
+.logo-img { width: auto; height: 32px; }
+
+/* ---------- Поиск в навигации ---------- */
+.banner-search { max-width: 420px; width: 100%; }
+
+/* ---------- Баннер акций (меню) ---------- */
+.banner-promo-height { min-height: 180px; overflow: hidden; }
+.banner-img-wrap { width: 220px; height: 100%; display: flex; align-items: flex-end; }
+.banner-img { width: 100%; height: auto; max-height: 160px; object-fit: contain; object-position: bottom center; }
+
+/* ---------- Блюда: недоступные ---------- */
+.dish-img.dish-unavailable { filter: brightness(0.45); }
+
+/* ---------- Кнопки количества ---------- */
+.btn-qty-square { width: 40px; height: 40px; }
+
+/* ---------- Изображения товаров в корзине ---------- */
+.cart-item-img { width: 48px; height: 48px; object-fit: cover; }
+
+/* ---------- Прогресс-бар этапов заказа ---------- */
+.progress-bar-steps { height: 4px; border-radius: 2px; background: #2C2C30; }
+.progress-bar-steps.progress-active { background: #22C55E; }
+
+/* ---------- Текст成功 ---------- */
+.text-success { color: #22C55E !important; }
